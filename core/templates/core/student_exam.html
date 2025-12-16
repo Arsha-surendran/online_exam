@@ -1,0 +1,60 @@
+{% extends  "core/base.html" %}
+{% load static %}
+{% block content %}
+  <h2>Exam Papers</h2>
+
+  {% for exam in exams %}
+    <div class="card mb-3">
+      <div class="card-body">
+         <h5>{{ exam.exam_name }} - {{ exam.subject }}</h5>
+
+        <img src="{{ exam.file.url }}" class="img-fluid mb-2" style="max-width: 400px;" alt="Exam Paper">
+
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="hidden" name="exam_id" value="{{ exam.id }}">
+          <input type="file" name="answer_image" required>
+          <button type="submit" class="btn btn-primary btn-sm mt-2">Upload Answer Sheet</button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <p>No exam papers available</p>
+  {% endfor %}
+
+  <h3>Upload Answer Sheet for: {{ exam.exam_name }} - {{ exam.subject }}</h3>
+
+      <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <label>Select File:</label>
+          <input type="file" name="answer_file" required>
+
+          <button type="submit" class="btn btn-secondary mt-4">Upload</button>
+      </form>
+
+  {% for answer in uploaded_answers %}
+    <div>
+      <h3>Upload Answer Sheet for: {{ exam.exam_name }} - {{ exam.subject }}</h3>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Select File:</label>
+    <input type="file" name="answer_file" required>
+
+    <button type="submit">Upload</button>
+</form>
+
+
+      <strong>{{ answer.exam.exam_name }}</strong><br>
+      <img src="{{ answer.file.url }}" class="img-thumbnail" style="max-width: 200px;">
+    </div>
+  {% empty %}
+    <p>No answer sheets uploaded yet.</p>
+  {% endfor %}
+
+  <a href="{% url 'student_dashboard' %}" class="btn btn-secondary mt-4">Back</a>
+
+{% endblock %}
+

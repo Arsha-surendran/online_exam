@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+<h2>Add Student</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Add Student</button>
+</form>
+<p>{% if request.user.role == 'admin' %}
+    <a href="{% url 'admin_dashboard' %}">Back</a>
+{% elif request.user.role == 'teacher' %}
+    <a href="{% url 'teacher_dashboard' %}">Back</a>
+{% endif %}
+</p>
+{% endblock %}

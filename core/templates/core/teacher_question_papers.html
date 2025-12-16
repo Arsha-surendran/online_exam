@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2 class="text-center mb-4">My Question Papers</h2>
+
+    <!-- Upload form (for teacher) -->
+    {% if form %}
+    <div class="card p-3 mb-4">
+        <h5>Upload New Paper</h5>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Upload</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- List of uploaded papers -->
+    {% if papers %}
+        <div class="row">
+            {% for paper in papers %}
+            <div class="col-md-6 mb-3">
+                <div class="card p-3 shadow-sm">
+                    <h5>{{ exam.exam_name }} - {{ exam.subject }}</h5>
+                    <p>Class: {{ paper.class_name }} | Section: {{ paper.section }}</p>
+                    {% if paper.paper_image %}
+                        <img src="{{ paper.paper_image.url }}" class="img-fluid mb-2">
+                        <a href="{{ paper.paper_image.url }}" download class="btn btn-primary btn-sm">Download</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center">No question papers uploaded yet.</p>
+    {% endif %}
+
+    <!-- Back button to teacher dashboard only -->
+    <p class="mt-3">
+        <a href="{% url 'teacher_dashboard' %}" class="btn btn-secondary">Back</a>
+    </p>
+</div>
+{% endblock %}

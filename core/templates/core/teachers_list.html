@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% block title %}Teachers List{% endblock %}
+{% block content %}
+<h2>Teachers List</h2>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Username</th>
+    </tr>
+    {% for teacher in teachers %}
+    <tr>
+        <td>{{ teacher.full_name }}</td>
+        <td>{{ teacher.subject }}</td>
+        <td>{{ teacher.user.username }}</td>
+    </tr>
+    {% endfor %}
+    
+</table>
+<p><a href="{% url 'admin_dashboard' %}">Back</a></p>
+
+{% endblock %}

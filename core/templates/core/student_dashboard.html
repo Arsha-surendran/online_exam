@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Student Dashboard</h2>
+
+  {% if student %}
+    <div class="card mb-4 p-3 shadow-sm" style="max-width: 600px; margin:auto;">
+      <div class="text-center mb-3">
+        {% if student.profile_photo %}
+          <img src="{{ student.profile_photo.url }}" 
+               class="rounded-circle" 
+               style="width: 120px; height: 120px; object-fit: cover;">
+        {% else %}
+          <!-- <img src="{% static 'images/default-profile.png' %}" 
+               class="rounded-circle" 
+               style="width: 120px; height: 120px; object-fit: cover;"> -->
+        {% endif %}
+      </div>
+      <h4 class="text-center">{{ student.full_name }}</h4>
+      <p class="text-center">
+        Roll No: {{ student.roll_number }} | 
+        Class: {{ student.class_name }} | 
+        Section: {{ student.section }}
+      </p>
+    </div>
+  {% else %}
+    <p class="text-center text-danger">No student details found. Contact your teacher.</p>
+  {% endif %}
+</div>
+{% endblock %}

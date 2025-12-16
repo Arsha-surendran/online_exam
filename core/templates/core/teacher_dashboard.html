@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome {{ user.username }}!</h2>
+<p>Your role: {{ user.role }}</p>
+
+<!-- <p>Total Students: {{ students_count }}</p> -->
+<p>Total Students:{{ my_students_count }}</p>
+<div class="admin-buttons">
+
+<a href="{% url 'add_student' %}"><button class="btn-student">Add Student</button></a>
+<a href="{% url 'students_list' %}"><button class="btn-student">Student List</button></a>
+
+<div class="text-center mt-4">
+    <a href="{% url 'teacher_question_papers' %}" class="btn btn-primary btn-lg">
+        Question Papers
+    </a>
+    <a><h2>My Exams</h2>
+<ul>
+    {% for exam in teacher_exams %}
+    <li>
+        {{ exam.title }} ({{ exam.subject }})
+        <a href="{% url 'view_answers' exam.id %}">View Answers</a>
+    </li>
+    {% empty %}
+    <li>No exams uploaded yet.</li>
+    {% endfor %}
+    </ul>
+    </a>
+</div>
+
+</div>
+
+</a>
+{% endblock %}

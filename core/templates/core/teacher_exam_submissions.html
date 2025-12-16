@@ -1,0 +1,15 @@
+{% extends  "core/base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2>Submitted Answer Sheets</h2>
+  {% for s in submissions %}
+    <div class="card mb-3 p-3">
+      <strong>Student:</strong> {{ s.student.user.username }} <br>
+      <strong>Exam:</strong> {{ s.exam.title }} <br>
+      <img src="{{ s.answer_image.url }}" class="img-thumbnail mt-2" style="max-width: 300px;">
+    </div>
+  {% empty %}
+    <p>No submissions yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

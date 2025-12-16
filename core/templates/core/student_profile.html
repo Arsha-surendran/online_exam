@@ -1,0 +1,38 @@
+{% extends  "core/base.html" %}
+
+<!-- {% load static %} -->
+
+{% block content %}
+  <h2 class="text-center mb-4">Student Profile</h2>
+
+  <div class="card shadow-lg p-4" style="max-width: 700px; margin:auto;">
+    <div class="text-center mb-4">
+      {% if student.profile_photo %}
+        <img src="{{ student.profile_photo.url }}" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover;">
+      {% else %}
+        <img src="{% static 'images/default-profile.png' %}" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover;">
+      {% endif %}
+    </div>
+
+    <table class="table table-striped table-bordered">
+      <tr><th>Full Name  :</th><td>{{ student.full_name }}</td></tr>
+      <tr><th>Roll Number :</th><td>{{ student.roll_number }}</td></tr>
+      <tr><th>Section  :</th><td>{{ student.section }}</td></tr>
+      <tr><th>Class Name :</th><td>{{ student.class_name }}</td></tr>
+      <tr><th>Date of Birth :</th><td>{{ student.dob }}</td></tr>
+      <tr><th>Email :</th><td>{{ student.email }}</td></tr>
+      <tr><th>Contact Number :</th><td>{{ student.contact_number }}</td></tr>
+      <tr><th>Teacher  :</th><td>{{ student.teacher.full_name }}</td></tr>
+      <tr><th>Created At :</th><td>{{ student.created_at|date:"d M Y, H:i" }}</td></tr>
+    </table><br><br>
+
+    <div class="text-center mt-3">
+      <a href="{% url 'student_exam' %}" class="btn btn-secondary">Exam</a>
+    </div>
+  </div>
+{% endblock %}
+
+
+
+
+

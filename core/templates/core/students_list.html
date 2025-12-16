@@ -1,0 +1,59 @@
+{% extends 'core/base.html' %}
+{% block title %}Students List{% endblock %}
+{% block content %}
+
+<h2>
+    Students List (Class & Section Wise)
+    {% if request.user.role == 'teacher' %}<br><br>
+        - My Students
+    {% else %}
+        - All Students
+    {% endif %}
+</h2>
+
+{% if classes %}
+    {% for class_section, students in classes.items %}
+        <!-- <h3>{{ class_section }}</h3> -->
+        <table border="1" cellpadding="5" cellspacing="0">
+            <tr>
+                <th>Full Name</th>
+                <th>Roll Number</th>
+                <th>section</th>
+                <th>class</th>
+                {% if request.user.role == 'admin' %}
+                <th>Teacher</th>
+                {% endif %}
+                <th>Edit</th>  <!-- New column for Edit button -->
+            </tr>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.section }}</td>
+                    <td>{{ student.class_name }}</td>
+                    {% if request.user.role == 'admin' %}
+                    <td>{{ student.teacher.full_name }}</td>
+                     {% else %}
+                        Not assigned
+                    {% endif %}
+                    <td>
+                        <a href="{% url 'edit_student' student.id %}" class="btn btn-sm btn-primary">Edit</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+        <br>
+    {% endfor %}
+{% else %}
+    <p>No students found.</p>
+{% endif %}
+
+<p>
+    {% if request.user.role == 'teacher' %}
+        <a href="{% url 'teacher_dashboard' %}">Back to Dashboard</a>
+    {% else %}
+        <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+    {% endif %}
+</p>
+
+{% endblock %}

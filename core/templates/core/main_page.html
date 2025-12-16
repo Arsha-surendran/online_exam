@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome To The Online Exam System</h2><br><br>
+<p>Select your login type:</p>
+
+<a href="{% url 'admin_login' %}"><button class="btn-admin">Admin Login</button></a>
+<a href="{% url 'teacher_login' %}"><button class="btn-teacher">Teacher Login</button></a>
+<a href="{% url 'student_login' %}"><button class="btn-student">Student Login</button></a><br>
+{% endblock %}

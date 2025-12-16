@@ -1,0 +1,292 @@
+exam_site/
+│
+├── exam_site/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── core/
+│   ├── templates/core/
+│   │   ├── base.html
+│   │   ├── main_page.html
+│   │   ├── admin_login.html
+│   │   ├── teacher_login.html
+│   │   ├── student_login.html
+│   │   ├── admin_dashboard.html
+│   │   ├── teacher_dashboard.html
+│   │   ├── student_dashboard.html
+│   └── static/css/style.css
+│
+└── manage.py
+
+
+
+
+superuser
+--------------
+Username: principal
+Email address: principal123@gmail.com
+Password: password@123
+
+
+
+Now, your system is:
+🔐 Login protected
+🎭 Role restricted
+🧭 Properly redirected
+🧑‍💻 Professional and ready for expansion
+
+
+
+
+
+
+
+
+
+
+
+
+🏁 When You’re Ready to Publish (Later)
+
+If someday you want to host your site online (like on Render, PythonAnywhere, or AWS),
+then we’ll configure Django to use:
+
+DEBUG = False
+
+a real WSGI/ASGI server
+static file handling
+a secure database connection
+
+
+
+
+
+ot it! You want a full admin dashboard workflow: after admin login, they see a main page with buttons for:
+
+Add Teacher → opens a form to add a teacher
+Teachers List → list all teachers
+Students List → list students grade/class & section wise
+Here’s a detailed plan and implementation for Django:
+
+
+This gives you a full working admin panel workflow:
+Admin logs in → sees dashboard → can add teacher, view teachers, view students class/section-wise.
+You can later extend to edit/delete teachers and students.
+
+
+
+Admin dashbord:
+---------
+add teacher,teacher list , student list -worked
+teacher name anjalianju
+students-reshmareshma, Ruseenarusi
+
+teacher dashbord
+--------------------
+add student,list student -worked
+
+Check the data manually
+-----------------------------
+python manage.py shell
+from core.models import Student, Teacher
+print("Total Teachers:", Teacher.objects.count())
+print("Total Students:", Student.objects.count())
+
+# Example for one teacher
+t = Teacher.objects.first()
+print("Students under", t.full_name, ":", Student.objects.filter(teacher=t).count())
+
+
+; <!-- {% extends 'core/base.html' %}
+; {% block title %}Admin Dashboard{% endblock %}
+; {% block content %}
+; <h2>Welcome {{ user.username }}!</h2>
+; <p>Your role: {{ user.role }}</p>
+; <a href="{% url 'logout' %}">
+;   <button>Logout</button>
+; </a>
+; {% endblock %} -->
+
+
+
+
+
+student
+----------
+Got it ✅ — You want a student dashboard in Django with:
+
+Two buttons: Student Profile and Exam
+
+Student Profile → Shows details of the logged-in student added by the teacher
+
+Exam → Shows uploaded exam paper (if teacher added), and a button to upload answer sheet
+
+Teachers should be able to see students’ uploaded answer sheets
+
+✅ This setup includes:
+
+Student dashboard with 2 buttons
+
+Profile view showing only that student’s details
+
+Exam section showing exam papers uploaded by teacher
+
+Upload functionality for answer sheets
+
+Teacher view to see uploaded answers
+
+
+
+
+
+
+
+
+
+student open exam button .going next page seeing teacher added question paper and near by add answer paper photo upload button .teacher can seeing that answersheet photo in each students 
+
+
+
+
+
+
+
+
+def add_student(request):
+    # Only teachers or admins can add students
+    if request.user.role not in ['teacher', 'admin']:
+        messages.error(request, "Only teachers can add students.")
+        return redirect('teacher_dashboard')
+    
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            # Create a User object for the student
+            username = form.cleaned_data['username']
+            password = form.cleaned_data['password']
+            user = User.objects.create_user(username=username, password=password)
+
+            # Save the student profile linked to the User
+            student = form.save(commit=False)
+            try:
+                teacher = Teacher.objects.get(user=request.user)  # Assign logged-in teacher
+            except Teacher.DoesNotExist:
+                messages.error(request, "Teacher profile not found.")
+                return redirect('teacher_dashboard')
+
+            student.user = user
+            student.teacher = teacher
+            student.save()
+
+            messages.success(request, f"Student '{student.full_name}' added successfully!")
+            return redirect('teacher_dashboard')
+        else:
+            messages.error(request, "Please correct the errors below.")
+    else:
+        form = StudentForm()  # Empty form for GET request
+
+    # Render the add_student template
+    return render(request, 'core/add_student.html', {'form': form})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+student_dashboard
+<!-- {% extends 'core/base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome {{ user.username }}!</h2>
+<p>Your role: {{ user.role }}</p>
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Student Dashboard</h2>
+
+  {% if student %}
+    <div class="card mb-4 p-3 shadow-sm" style="max-width: 600px; margin:auto;">
+      <div class="text-center mb-3">
+        {% if student.profile_photo %}
+          <img src="{{ student.profile_photo.url }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover;">
+        {% else %}
+          <img src="{% static 'images/default-profile.png' %}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover;">
+        {% endif %}
+      </div>
+      <h4 class="text-center">{{ student.full_name }}</h4>
+      <p class="text-center">Roll No: {{ student.roll_number }} | Class: {{ student.class_name }} | Section: {{ student.section }}</p>
+    </div>
+  {% else %}
+    <p class="text-center text-danger">No student details found. Contact your teacher.</p>
+  {% endif %}
+
+  <div class="text-center">
+    <a href="{% url 'student_profile' %}" class="btn btn-primary mt-3">View Profile</a>
+    <a href="{% url 'student_exam' %}" class="btn btn-success mt-3">Exam</a>
+  </div>
+</div>
+{% endblock %} -->
+
+<!-- {% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Student Dashboard</h2>
+
+  {% if student %}
+    <div class="card mb-4 p-3 shadow-sm" style="max-width: 600px; margin:auto;">
+      <div class="text-center mb-3">
+        {% if student.profile_photo %}
+          <img src="{{ student.profile_photo.url }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover;">
+        {% else %}
+          <img src="{% static 'images/default-profile.png' %}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover;">
+        {% endif %}
+      </div>
+      <h4 class="text-center">{{ student.full_name }}</h4>
+      <p class="text-center">Roll No: {{ student.roll_number }} | Class: {{ student.class_name }} | Section: {{ student.section }}</p>
+    </div>
+  {% else %}
+    <p class="text-center text-danger">No student details found. Contact your teacher.</p>
+  {% endif %}
+
+  <div class="text-center">
+    <a href="{% url 'student_profile' %}" class="btn btn-primary mt-3">View Profile</a>
+    <a href="{% url 'student_exam' %}" class="btn btn-success mt-3">Exam</a>
+  </div>
+</div>
+{% endblock %} -->
+
+<!-- <a href="{% url 'logout' %}"> -->
+<!-- <p><a href="{% url 'admin_dashboard' %}">Back</a></p> -->
+
+  <!-- <button>Logout</button> -->
+
+
